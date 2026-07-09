@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Goodnight ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+    background:linear-gradient(-45deg,#ff758c,#ff7eb3,#7f7fd5,#86a8e7);
+    background-size:400% 400%;
+    animation:bg 10s ease infinite;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    text-align:center;
+    z-index:2;
+    animation:fadeIn 2s ease;
+}
+
+h1{
+    color:#fff;
+    font-size:3.5rem;
+    text-shadow:0 0 15px #fff,0 0 30px hotpink;
+}
+
+.by{
+    margin-top:20px;
+    font-size:2rem;
+    color:#ffe066;
+    animation:pulse 1.5s infinite;
+}
+
+p{
+    margin-top:15px;
+    color:white;
+    font-size:1.3rem;
+}
+
+button{
+    margin-top:30px;
+    padding:14px 35px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff4081;
+    font-size:18px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 20px white;
+}
+
+@keyframes pulse{
+    50%{
+        transform:scale(1.08);
+    }
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Floating Hearts */
+.heart{
+    position:absolute;
+    color:rgba(255,255,255,.8);
+    font-size:24px;
+    animation:float 8s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+    20%{
+        opacity:1;
+    }
+    to{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1 id="typing"></h1>
+    <p>🌙 Sweet dreams and sleep well. ❤️</p>
+    <div class="by">By: Lexter</div>
+    <button onclick="showLove()">💖 Goodnight</button>
+</div>
+
+<script>
+// Typing Effect
+const text = "GOODNIGHT ❤️ ILUVYOUU";
+let i = 0;
+
+function typeText(){
+    if(i < text.length){
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeText,120);
+    }
+}
+typeText();
+
+// Floating Hearts
+for(let i=0;i<50;i++){
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(15+Math.random()*25)+"px";
+    heart.style.animationDuration=(5+Math.random()*6)+"s";
+    heart.style.animationDelay=Math.random()*5+"s";
+    document.body.appendChild(heart);
+}
+
+function showLove(){
+    alert("Goodnight! ❤️ I love youuu! Sweet dreams. 🌙");
+}
+</script>
+
+</body>
+</html>
